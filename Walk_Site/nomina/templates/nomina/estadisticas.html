@@ -1,0 +1,11 @@
+{% extends "nomina/base.html" %}
+{% block title %}Estadísticas{% endblock %}
+
+{% block content %}
+<h2>Estadísticas</h2>
+<ul class="list-group">
+  <li class="list-group-item">Total empleados: {{ total_empleados }}</li>
+  <li class="list-group-item">Total neto pagado en el mes: {{ total_neto }}</li>
+  <li class="list-group-item">Promedio de sueldos: {{ promedio_sueldos }}</li>
+</ul>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "nomina/base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<h2>Última Nómina Generada</h2>
+
+{% if ultima_nomina %}
+  <p><strong>Mes:</strong> {{ ultima_nomina.aniomes }}</p>
+  <p><strong>Totales:</strong> Ingresos: {{ ultima_nomina.total_ingresos }} | Descuentos: {{ ultima_nomina.total_descuentos }} | Neto: {{ ultima_nomina.total_neto }}</p>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Empleado</th><th>Sueldo</th><th>Bono</th><th>IESS</th><th>Préstamo</th><th>Neto</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in detalles %}
+      <tr>
+        <td>{{ d.empleado }}</td>
+        <td>{{ d.sueldo }}</td>
+        <td>{{ d.bono }}</td>
+        <td>{{ d.iess }}</td>
+        <td>{{ d.prestamo }}</td>
+        <td>{{ d.neto }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No hay nóminas registradas.</p>
+{% endif %}
+{% endblock %}

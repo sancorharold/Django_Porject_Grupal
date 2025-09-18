@@ -1,0 +1,25 @@
+{% extends "nomina/base.html" %}
+{% block title %}Nóminas{% endblock %}
+
+{% block content %}
+<h2>Nóminas</h2>
+<ul class="list-group mb-3">
+  {% for nomina in page_obj %}
+    <li class="list-group-item">
+      Mes: {{ nomina.aniomes }} | Total Neto: {{ nomina.total_neto }}
+    </li>
+  {% endfor %}
+</ul>
+
+<nav>
+  <ul class="pagination">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}
