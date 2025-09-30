@@ -1,0 +1,15 @@
+{% extends "nomina/base.html" %}
+{% block title %}Nuevo Empleado{% endblock %}
+
+{% block content %}
+<h2>Registrar Empleado</h2>
+
+<form method="post" class="mb-3">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ form.as_p }}
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{% url 'empleados_list' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

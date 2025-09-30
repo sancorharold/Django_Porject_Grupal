@@ -1,5 +1,5 @@
 
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import get_object_or_404, redirect, render, HttpResponse, HttpResponseRedirect
 from django import forms
 from .models import Empleado, Nomina
 
@@ -18,19 +18,23 @@ def empleado_create(request):
             return redirect('empleados_list')
     else:
         form = EmpleadoForm()
-    return render(request, 'nomina/empleado_form.html', {'form': form})
+        return render(request, "nomina/empleado_form.html", {'form': form})
+        #return HttpResponse("Empleado creado exitosamente.")
+
 
 # Editar empleado
 def empleado_edit(request, pk):
     empleado = get_object_or_404(Empleado, pk=pk)
-    if request.method == 'POST':
-        form = EmpleadoForm(request.POST, instance=empleado)
-        if form.is_valid():
-            form.save()
+    if request.method == "POST":
+        formulario = EmpleadoForm(request.POST, instance=empleado)
+        if formulario.is_valid():
+            formulario.save()
             return redirect('empleados_list')
     else:
-        form = EmpleadoForm(instance=empleado)
-    return render(request, 'nomina/empleado_form.html', {'form': form})
+        formulario = EmpleadoForm(instance=empleado)
+
+    return render(request, 'nomina/empleado_edit.html', {"form": formulario})
+
 
 # Eliminar empleado
 def empleado_delete(request, pk):

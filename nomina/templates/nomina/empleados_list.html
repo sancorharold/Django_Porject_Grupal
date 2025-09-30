@@ -1,0 +1,33 @@
+{% extends "nomina/base.html" %}
+{% block title %}Empleados{% endblock %}
+
+{% block content %}
+<h2>Empleados</h2>
+<ul class="list-group mb-3">
+  {% for empleado in page_obj %}
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    {{ empleado.apellidos }} {{ empleado.nombres }} - {{ empleado.cedula }}
+
+    <span>
+      <a href="{% url 'empleado_edit' empleado.pk %}" class="btn btn-sm btn-primary">Editar</a>
+      <a href="{% url 'empleado_delete' empleado.pk %}" class="btn btn-sm btn-danger"
+        onclick="return confirm('¿Estás seguro de eliminar este empleado?');">Eliminar</a>
+    </span>
+  </li>
+  {% endfor %}
+</ul>
+
+<nav>
+  <ul class="pagination">
+    {% if page_obj.has_previous %}
+    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">Página {{ page_obj.number }} de {{
+        page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}
+    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}
+
